@@ -76,7 +76,7 @@
     "clsx": "^2.1.1",
     "date-fns": "^4.1.0",
     "drizzle-orm": "^0.45.2",
-    "handlebars": "^4.7.9",
+    "handlebars": "^4.7.10",
     "joplin-turndown-plugin-gfm": "^1.0.12",
     "liquidjs": "^10.25.7",
     "lodash.merge": "^4.6.2",
