@@ -6,6 +6,19 @@ import { test, expect } from "@playwright/test";
 import { parseSiteConfig, detectGenerator, resolvePreviewUrl } from "../../lib/site-config";
 
 test.describe("parseSiteConfig", () => {
+  test("keeps preview settings independent across sites", () => {
+    const hugo = parseSiteConfig({ generator: "hugo", preview: { waitTimeout: 5000 } });
+    const astro = parseSiteConfig({
+      generator: "astro",
+      deploy: { platform: "netlify", siteId: "my-site" },
+    });
+    expect(astro.preview.mode).toBe("deploy");
+    expect(astro.preview.waitTimeout).toBe(120000);
+    expect(hugo.preview.mode).toBe("none");
+    expect(hugo.preview.urlTemplate).toBeUndefined();
+    expect(parseSiteConfig({}).preview).toEqual({ mode: "builtin", waitTimeout: 120000 });
+  });
+
   test("returns defaults for empty config", () => {
     const config = parseSiteConfig({});
     expect(config.workflow).toBe("direct");
