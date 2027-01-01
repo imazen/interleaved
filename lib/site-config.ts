@@ -70,7 +70,7 @@ const PLATFORM_PREVIEW_TEMPLATES: Record<string, string> = {
  * Unknown fields are ignored. Missing fields use defaults.
  */
 export function parseSiteConfig(raw: Record<string, unknown>): SiteConfig {
-  const config = { ...DEFAULTS };
+  const config = { ...DEFAULTS, preview: { ...DEFAULTS.preview } };
 
   if (raw.workflow === "direct" || raw.workflow === "branch") {
     config.workflow = raw.workflow;
