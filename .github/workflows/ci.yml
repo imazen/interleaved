@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   build-and-test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
@@ -39,4 +39,6 @@ jobs:
         run: npx playwright test
 
       - name: Build
-        run: npm run build
+        env:
+          BASE_URL: http://localhost:3000
+        run: BETTER_AUTH_SECRET="$(openssl rand -hex 32)" npm run build
